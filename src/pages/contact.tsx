@@ -1,5 +1,3 @@
-import { Base } from '../templates/Base';
+import SupportPage from './support';
 
-const ContactPage = () => <Base />;
-
-export default ContactPage;
+export default SupportPage;

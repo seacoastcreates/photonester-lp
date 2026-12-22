@@ -1,81 +1,55 @@
-import Head from 'next/head';
-import React from 'react';
+import Link from 'next/link';
 
-const SupportPage = () => {
-  return (
-    <>
-      <Head>
-        <title>PhotoNest Support</title>
-        <meta name="description" content="Support page for PhotoNest App" />
-      </Head>
-      <main className="mx-auto max-w-3xl px-4 py-12 font-sans text-base leading-relaxed text-gray-800">
-        <h1 className="mb-4 text-3xl font-bold">PhotoNest Support</h1>
+import { Shell } from '../components/Site';
+import { AppConfig } from '../utils/AppConfig';
 
-        <p className="mb-4">
-          <strong>App Version:</strong> 1.0.0
-        </p>
+const SupportPage = () => (
+  <Shell
+    title="Support | PhotoNester"
+    description="Help with PhotoNester, the iPhone app that sorts your photos into albums on your device."
+    path="/support/"
+  >
+    <article className="pn-wrap pn-prose">
+      <p className="pn-eyebrow">Support</p>
+      <h1>PhotoNester support</h1>
+      <p>
+        PhotoNester sorts the photos on your iPhone into albums of photos that
+        belong together. Everything happens on your device, with no connection
+        needed.
+      </p>
 
-        <p className="mb-6">
-          <strong>PhotoNest</strong> uses AI to organize your iPhone photos into
-          albums by visual content. Everything happens securely on your device
-          &mdash; fast, private, and offline.
-        </p>
+      <h2>Need help?</h2>
+      <p>
+        If something isn’t working, email{' '}
+        <a href={`mailto:${AppConfig.supportEmail}`}>
+          {AppConfig.supportEmail}
+        </a>
+        .
+      </p>
 
-        <h2 className="mb-3 mt-8 text-2xl font-semibold">Need Help?</h2>
-        <p className="mb-4">
-          If you&rsquo;re experiencing issues with the app, feel free to reach
-          out via email:
-        </p>
-        <p className="mb-6">
-          <a
-            href="mailto:support@photonest.app"
-            className="text-blue-600 underline hover:text-blue-800"
-          >
-            support@photonest.app
-          </a>
-        </p>
+      <h2>Frequently asked questions</h2>
+      <h3>Why can’t I start sorting?</h3>
+      <p>
+        Make sure PhotoNester has permission to see your photo library, in
+        Settings › Privacy › Photos.
+      </p>
+      <h3>Does PhotoNester upload my photos?</h3>
+      <p>
+        No. All processing is done on your iPhone. Your photos never leave your
+        device.
+      </p>
+      <h3>How can I reset the albums?</h3>
+      <p>
+        Delete the auto-created “Nest” albums in the Photos app. Deleting an
+        album does not delete the photos inside it.
+      </p>
 
-        <h2 className="mb-3 mt-8 text-2xl font-semibold">
-          Frequently Asked Questions
-        </h2>
-        <ul className="list-inside list-disc space-y-4">
-          <li>
-            <strong>
-              Q: Why can&rsquo;t I start the photo classification?
-            </strong>
-            <br />
-            A: Make sure you&rsquo;ve granted PhotoNest permission to access
-            your photo library in Settings &gt; Privacy &gt; Photos.
-          </li>
-          <li>
-            <strong>Q: Does PhotoNest upload my photos?</strong>
-            <br />
-            A: No. All processing is done on your iPhone. Your images never
-            leave your device.
-          </li>
-          <li>
-            <strong>Q: How can I reset the albums?</strong>
-            <br />
-            A: You can delete the auto-created &quot;Nest&quot; albums from the
-            Photos app manually.
-          </li>
-        </ul>
-
-        <h2 className="mb-3 mt-8 text-2xl font-semibold">Privacy Policy</h2>
-        <p>
-          View our privacy policy here:{' '}
-          <a
-            href="https://photonest.app/privacy"
-            className="text-blue-600 underline hover:text-blue-800"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            https://photonest.app/privacy
-          </a>
-        </p>
-      </main>
-    </>
-  );
-};
+      <h2>Privacy policy</h2>
+      <p>
+        Read the <Link href="/privacy">privacy policy</Link>.
+      </p>
+    </article>
+  </Shell>
+);
 
 export default SupportPage;
